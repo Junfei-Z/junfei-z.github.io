@@ -1,6 +1,6 @@
 {
-  "date": "2026-12-02",
-  "updated_at": "2026-12-02T21:34:01.567064Z",
+  "date": "2026-12-04",
+  "updated_at": "2026-12-04T00:56:25.097981Z",
   "tracks": {
     "edge_ai": {
       "name_zh": "Edge AI",
@@ -8,318 +8,236 @@
       "count": 10,
       "papers": [
         {
-          "id": "2612.01105v1",
-          "title": "CAR-KV: Conditional Visual KV Incremental Delivery for Disaggregated Edge VLM Serving",
-          "abstract": "Disaggregated vision-language model (VLM) serving over bandwidth-limited edge networks incurs substantial inter-node key-value (KV) transfer overhead and decoding-node memory pressure due to large visual KV caches. Existing visual KV eviction methods rank KV entries by static importance scores, overlooking semantic redundancy among retained entries. In multi-turn conversations, this forces a rigid trade-off between repeated KV re-transmission and coarse-grained cache retention, severely straining limited edge bandwidth and decoding memory. To overcome these limitations, we shift from static pe",
+          "id": "2612.04294v1",
+          "title": "Cadence: Regulating the Speculation Externality in LLM Serving",
+          "abstract": "Speculative decoding (SD) speeds up LLM inference: a small model drafts several tokens, which the target model verifies in one pass. Speculating for mean throughput hides a cost: every request in a batch waits through the same decode step, so one request's draft tokens can lengthen the step for all, while only requests whose draft tokens are accepted are repaid. We call this shared cost the speculation externality: the step's latency beyond one autoregressive (AR) step, which generates one token per request. Acceptance varies across requests and over time, and requests with too few accepted dr",
           "authors": [
-            "Han Shen",
-            "Fanyang Meng",
-            "Zhongqiang Zhang",
-            "Ye Wang",
-            "Yongsheng Liang"
+            "Swapnil Gandhi",
+            "Christos Kozyrakis"
           ],
-          "published": "2026-12-01",
+          "published": "2026-12-02",
           "categories": [
-            "cs.AI"
-          ],
-          "comment": "",
-          "venue": "",
-          "link": "https://arxiv.org/abs/2612.01105v1",
-          "pdf": "https://arxiv.org/pdf/2612.01105v1",
-          "priority": "高",
-          "problem_zh": "带宽受限的边缘网络中，分离式VLM serving的视觉KV传输开销大、解码节点内存压力高。",
-          "method_zh": "提出CAR-KV，按条件增量交付视觉KV，替代静态重要性评分的逐出策略，降低跨节点KV传输与内存占用。",
-          "relevance_zh": "直接命中边缘VLM serving+KV cache优化+edge-cloud协同，创新在于面向带宽受限边缘的条件式视觉KV增量交付。",
-          "summary_zh": "问题：带宽受限的边缘网络中，分离式VLM serving的视觉KV传输开销大、解码节点内存压力高。\n方法：提出CAR-KV，按条件增量交付视觉KV，替代静态重要性评分的逐出策略，降低跨节点KV传输与内存占用。\n相关性：直接命中边缘VLM serving+KV cache优化+edge-cloud协同，创新在于面向带宽受限边缘的条件式视觉KV增量交付。"
-        },
-        {
-          "id": "2612.00081v1",
-          "title": "When to Speculate, When to Learn: Workload-Aware Control for Online Self-Evolving Speculative Decoding",
-          "abstract": "Online training can help a speculative decoding drafter adapt to serving traffic, but each update on a shared GPU consumes capacity that could serve current requests. Whether an update repays its cost depends on load, attainable draft acceptance, and how long the workload persists. We present a controller that jointly decides when to speculate, how much GPU time to allocate to training, and when to stop training under a latency target. It combines a load-dependent performance frontier with calibrated learning curves to map attainable acceptance to serving throughput and express both future gai",
-          "authors": [
-            "He Liang",
-            "Jingbo Wen",
-            "Yue Yang"
-          ],
-          "published": "2026-11-30",
-          "categories": [
-            "cs.AI"
-          ],
-          "comment": "",
-          "venue": "",
-          "link": "https://arxiv.org/abs/2612.00081v1",
-          "pdf": "https://arxiv.org/pdf/2612.00081v1",
-          "priority": "高",
-          "problem_zh": "在线自进化投机解码中，drafter更新消耗GPU容量，何时更新才划算缺乏负载感知决策。",
-          "method_zh": "提出工作负载感知控制器，依据负载、可达接受率与工作负载持续性决定投机与学习时机，平衡服务与更新开销。",
-          "relevance_zh": "契合投机解码+资源调度+RL/决策建模方向，创新点是将更新成本纳入serving负载感知的在线控制。",
-          "summary_zh": "问题：在线自进化投机解码中，drafter更新消耗GPU容量，何时更新才划算缺乏负载感知决策。\n方法：提出工作负载感知控制器，依据负载、可达接受率与工作负载持续性决定投机与学习时机，平衡服务与更新开销。\n相关性：契合投机解码+资源调度+RL/决策建模方向，创新点是将更新成本纳入serving负载感知的在线控制。"
-        },
-        {
-          "id": "2612.00644v1",
-          "title": "SpecRouter: Reusable Payoff Prediction for Cost-Aware Speculative Decoding",
-          "abstract": "Speculative decoding obtains draft tokens in diverse ways - copying from the context, n-gram lookup, a small draft model, or a learned tree drafter - and which drafter is fastest depends on both the generated text and the hardware and batch size. We introduce ReFit to separate these two factors. A 0.58M-parameter predictor reads the target model's hidden state and estimates each drafter's committed tokens; a separately calibrated cost model prices each drafter on the current hardware; only the drafter with the lowest predicted cost per committed token runs. Training needs no exploration: with ",
-          "authors": [
-            "Shrenik Bhansali",
-            "Kumar Gaurav",
-            "Amol Ambardekar",
-            "Saptarshi Mitra",
-            "Karthik Vijayan"
-          ],
-          "published": "2026-12-01",
-          "categories": [
-            "cs.AI"
-          ],
-          "comment": "",
-          "venue": "",
-          "link": "https://arxiv.org/abs/2612.00644v1",
-          "pdf": "https://arxiv.org/pdf/2612.00644v1",
-          "priority": "高",
-          "problem_zh": "多种投机解码drafter的最优选择依赖生成文本与硬件/批大小，缺乏可复用的收益预测。",
-          "method_zh": "提出ReFit分离文本与硬件因素，用可复用payoff预测实现成本感知的drafter路由选择。",
-          "relevance_zh": "对应投机解码+自适应调度方向，创新在于将drafter选择建模为可复用的成本-收益预测问题。",
-          "summary_zh": "问题：多种投机解码drafter的最优选择依赖生成文本与硬件/批大小，缺乏可复用的收益预测。\n方法：提出ReFit分离文本与硬件因素，用可复用payoff预测实现成本感知的drafter路由选择。\n相关性：对应投机解码+自适应调度方向，创新在于将drafter选择建模为可复用的成本-收益预测问题。"
-        },
-        {
-          "id": "2612.00510v1",
-          "title": "Self-Improving AI Agents on Heterogeneous Edge-Cloud Hardware: Fundamentals, Framework, and Case Study",
-          "abstract": "Recognizing the improvements that online self-improvement can bring to edge artificial intelligence (AI) agents, this article explores its integration with heterogeneous edge-cloud hardware, focusing on potential applications and challenges. Online self-improvement, with its capabilities of learning from deployment experience and adapting to individual users, improves various applications when combined with edge AI, such as personal assistants on phones and computers and fleets of vehicles and robots. Despite these promising applications, online self-improvement on heterogeneous hardware faces",
-          "authors": [
-            "Beining Wu",
-            "Zihao Ding",
-            "Jun Huang"
-          ],
-          "published": "2026-11-30",
-          "categories": [
-            "cs.LG",
-            "cs.NI"
-          ],
-          "comment": "",
-          "venue": "",
-          "link": "https://arxiv.org/abs/2612.00510v1",
-          "pdf": "https://arxiv.org/pdf/2612.00510v1",
-          "priority": "高",
-          "problem_zh": "边缘AI agent如何在异构edge-cloud硬件上实现在线自我改进并兼顾效率与挑战。",
-          "method_zh": "系统梳理在线自改进与异构edge-cloud硬件的结合，提出框架并给出案例研究，覆盖应用与挑战。",
-          "relevance_zh": "直接命中edge-cloud协同+agent方向，创新在于将自改进agent与异构边缘硬件调度结合的系统性框架。",
-          "summary_zh": "问题：边缘AI agent如何在异构edge-cloud硬件上实现在线自我改进并兼顾效率与挑战。\n方法：系统梳理在线自改进与异构edge-cloud硬件的结合，提出框架并给出案例研究，覆盖应用与挑战。\n相关性：直接命中edge-cloud协同+agent方向，创新在于将自改进agent与异构边缘硬件调度结合的系统性框架。"
-        },
-        {
-          "id": "2612.01766v1",
-          "title": "Measured Once: How Far Do Visual-Token Reduction Speedups Travel Across Hardware?",
-          "abstract": "Visual-token reduction methods for vision-language models claim to prune or merge most image tokens without hurting accuracy, promising substantial inference speedups. We re-measured seven published methods from their official code releases on up to six hardware platforms, from a rented datacenter A100 GPU to desktop GPUs, an 8 GB Jetson Orin Nano and a phone-class NPU, in one software environment and benchmarking harness. We find that a published efficiency number is a measurement of one implementation, on one machine, at one moment: the same unpruned model measured in different containers on",
-          "authors": [
-            "Syed Ahad",
-            "Safi Haider Rizvi",
-            "Muhammad Rizwan Tahir",
-            "Muhammad Mansoor Baig"
-          ],
-          "published": "2026-12-01",
-          "categories": [
-            "cs.CV"
-          ],
-          "comment": "",
-          "venue": "",
-          "link": "https://arxiv.org/abs/2612.01766v1",
-          "pdf": "https://arxiv.org/pdf/2612.01766v1",
-          "priority": "高",
-          "problem_zh": "视觉token缩减方法宣称的推理加速在不同硬件上是否真实可迁移尚不清楚。",
-          "method_zh": "在最多六种硬件平台上复测七种已发表视觉token缩减方法，量化其实际加速与宣称值的差距。",
-          "relevance_zh": "契合VLM视觉token剪枝+跨硬件效率profiling，创新在于揭示加速收益的硬件依赖性，对能耗建模有直接价值。",
-          "summary_zh": "问题：视觉token缩减方法宣称的推理加速在不同硬件上是否真实可迁移尚不清楚。\n方法：在最多六种硬件平台上复测七种已发表视觉token缩减方法，量化其实际加速与宣称值的差距。\n相关性：契合VLM视觉token剪枝+跨硬件效率profiling，创新在于揭示加速收益的硬件依赖性，对能耗建模有直接价值。"
-        },
-        {
-          "id": "2612.02036v1",
-          "title": "SealKV: Accurate Low-Bit KV Compression for Faster LLM Inference",
-          "abstract": "Long-context reasoning and agentic workloads have made the key-value (KV) cache the dominant cost of LLM serving: it is re-read at every decoding step and grows with every generated token, bounding both decoding speed and concurrency. Compressing it pays off only if it combines high quality, low memory use, and fast serving, yet existing quantization methods sacrifice at least one: they require offline calibration, lose accuracy at low bit widths, or save memory without a measured speedup. We introduce SealKV, the first KV-cache compression method that achieves all three, by bringing trellis-c",
-          "authors": [
-            "Lijie Yang",
-            "Tri Dao",
-            "Ravi Netravali",
-            "Rajarshi Saha",
-            "Muhammed Fatih Balın"
-          ],
-          "published": "2026-12-01",
-          "categories": [
-            "cs.LG",
-            "cs.AI"
-          ],
-          "comment": "",
-          "venue": "",
-          "link": "https://arxiv.org/abs/2612.02036v1",
-          "pdf": "https://arxiv.org/pdf/2612.02036v1",
-          "priority": "高",
-          "problem_zh": "长上下文与agent负载下KV cache成为LLM serving主导成本，限制解码速度与并发。",
-          "method_zh": "提出SealKV低比特KV压缩方法，兼顾高质量、低内存与低访问开销，加速解码并提升并发。",
-          "relevance_zh": "对应KV cache优化+推理加速方向，创新在于低比特压缩同时优化内存与访存开销。",
-          "summary_zh": "问题：长上下文与agent负载下KV cache成为LLM serving主导成本，限制解码速度与并发。\n方法：提出SealKV低比特KV压缩方法，兼顾高质量、低内存与低访问开销，加速解码并提升并发。\n相关性：对应KV cache优化+推理加速方向，创新在于低比特压缩同时优化内存与访存开销。"
-        },
-        {
-          "id": "2612.01990v1",
-          "title": "RIVET: Router-Informed, Verifier-Guided Expert Tailoring for MoE Self-Speculative Decoding",
-          "abstract": "Self-speculative decoding accelerates large language model inference with a low-cost drafter derived from the target model, avoiding separate training, storage, and deployment. Existing methods mainly target dense models and skip whole layers or modules, underusing the expert-level sparsity of mixture-of-experts models. Moreover, their speedup potential often diminishes as batch size grows. The key challenge is therefore to construct training-free sparse draft paths for MoE LLMs that adapt to both input context and speculative-round dynamics. We present RIVET, a training-free and lossless self",
-          "authors": [
-            "Yunhao Wang",
-            "Hongyu Zhao",
-            "Zhenjia Mo",
-            "Zihao Qiu",
-            "Yong Zhao"
-          ],
-          "published": "2026-12-01",
-          "categories": [
-            "cs.LG"
-          ],
-          "comment": "",
-          "venue": "",
-          "link": "https://arxiv.org/abs/2612.01990v1",
-          "pdf": "https://arxiv.org/pdf/2612.01990v1",
-          "priority": "高",
-          "problem_zh": "现有自投机解码主要面向稠密模型，未利用MoE的专家级稀疏性。",
-          "method_zh": "提出RIVET，路由信息与验证器引导的专家裁剪自投机解码，用目标模型派生低成本drafter。",
-          "relevance_zh": "契合投机解码+推理优化，创新在于将MoE专家稀疏性引入自投机drafter构造。",
-          "summary_zh": "问题：现有自投机解码主要面向稠密模型，未利用MoE的专家级稀疏性。\n方法：提出RIVET，路由信息与验证器引导的专家裁剪自投机解码，用目标模型派生低成本drafter。\n相关性：契合投机解码+推理优化，创新在于将MoE专家稀疏性引入自投机drafter构造。"
-        },
-        {
-          "id": "2611.40301v1",
-          "title": "ReCue: Hidden-State Recycling for Vision-Language Speculative Decoding",
-          "abstract": "Autoregressive decoding remains a bottleneck for vision-language models. Speculative decoding reduces this cost through parallel verification, but text-matched reuse can preserve successor rankings that are incompatible with the current visual input. We introduce ReCue, which brings the target model's visual awareness into cache-based draft-tree construction by recycling visually conditioned hidden states. A residual predictor or a same-root historical transition estimates the state after the draft root. The frozen target language head reranks a compact pool of current and retrieved candidates",
-          "authors": [
-            "Ziyang Ma",
-            "Zihong Zhang",
-            "Lefei Zhang",
-            "Baoyuan Qi",
-            "Zuchao Li"
-          ],
-          "published": "2026-11-30",
-          "categories": [
-            "cs.CV"
-          ],
-          "comment": "",
-          "venue": "",
-          "link": "https://arxiv.org/abs/2611.40301v1",
-          "pdf": "https://arxiv.org/pdf/2611.40301v1",
-          "priority": "高",
-          "problem_zh": "VLM自回归解码是瓶颈，文本匹配的投机复用与当前视觉输入不兼容。",
-          "method_zh": "提出ReCue，利用隐藏状态回收进行视觉-语言投机解码，使复用与当前视觉输入对齐。",
-          "relevance_zh": "对应VLM投机解码+推理加速，创新在于用隐藏状态回收解决视觉条件下的投机复用失配。",
-          "summary_zh": "问题：VLM自回归解码是瓶颈，文本匹配的投机复用与当前视觉输入不兼容。\n方法：提出ReCue，利用隐藏状态回收进行视觉-语言投机解码，使复用与当前视觉输入对齐。\n相关性：对应VLM投机解码+推理加速，创新在于用隐藏状态回收解决视觉条件下的投机复用失配。"
-        },
-        {
-          "id": "2612.01288v1",
-          "title": "CARVE: Efficient Cache-Fused RAG with Task-Aware Recomputation and KV-Scaling",
-          "abstract": "Retrieval-augmented generation (RAG) improves LLM generation quality by incorporating retrieved context into prompts. However, full-prompt prefill, which processes the complete RAG prompt, becomes increasingly expensive as the retrieved context grows, increasing time-to-first-token (TTFT). Existing systems reduce this cost by prefilling retrieved chunks independently and stitching their cached KV states at request time, but this omits cross-chunk interactions. Recent systems partially repair these interactions through token-level selective recomputation, recomputing a subset of token positions",
-          "authors": [
-            "Yanting Chen",
-            "Shijie Yu",
-            "Leyi Yang",
-            "Honyi Li",
-            "Sen Liu"
-          ],
-          "published": "2026-12-01",
-          "categories": [
-            "cs.LG"
-          ],
-          "comment": "",
-          "venue": "",
-          "link": "https://arxiv.org/abs/2612.01288v1",
-          "pdf": "https://arxiv.org/pdf/2612.01288v1",
-          "priority": "中",
-          "problem_zh": "RAG检索上下文增长导致全prompt prefill昂贵，TTFT显著上升。",
-          "method_zh": "提出CARVE，缓存融合RAG，结合任务感知重计算与KV缩放，降低TTFT与prefill开销。",
-          "relevance_zh": "契合KV cache优化+serving效率，创新在于缓存融合与任务感知重计算结合降低首token延迟。",
-          "summary_zh": "问题：RAG检索上下文增长导致全prompt prefill昂贵，TTFT显著上升。\n方法：提出CARVE，缓存融合RAG，结合任务感知重计算与KV缩放，降低TTFT与prefill开销。\n相关性：契合KV cache优化+serving效率，创新在于缓存融合与任务感知重计算结合降低首token延迟。"
-        },
-        {
-          "id": "2612.01178v1",
-          "title": "Beyond Accuracy: Evaluating Evidence Preservation under Visual Token Pruning in MLLMs",
-          "abstract": "Multimodal large language models (MLLMs) achieve strong performance across vision--language tasks, but processing hundreds of visual tokens incurs substantial inference cost. Visual token pruning reduces this overhead, yet current evaluations mainly focus on aggregate accuracy and efficiency. This leaves an important question unanswered: does pruning preserve question-relevant visual evidence associated with correct prediction? We study this from an evidence-centric perspective by aligning retained tokens with scene-graph, OCR, and object annotations. Using token-count-matched restoration of d",
-          "authors": [
-            "Kahyeon Kim",
-            "Byeonggeuk Lim",
-            "YoungBin Kim"
-          ],
-          "published": "2026-12-01",
-          "categories": [
-            "cs.CV"
-          ],
-          "comment": "",
-          "venue": "",
-          "link": "https://arxiv.org/abs/2612.01178v1",
-          "pdf": "https://arxiv.org/pdf/2612.01178v1",
-          "priority": "中",
-          "problem_zh": "MLLM视觉token剪枝的评估只看聚合精度，忽视证据保留与效率的真实权衡。",
-          "method_zh": "提出超越精度的评估框架，系统衡量视觉token剪枝下的证据保留情况与推理成本。",
-          "relevance_zh": "对应视觉token剪枝+效率分析，创新在于从证据保留角度重新评估剪枝，对VLM边缘部署有参考价值。",
-          "summary_zh": "问题：MLLM视觉token剪枝的评估只看聚合精度，忽视证据保留与效率的真实权衡。\n方法：提出超越精度的评估框架，系统衡量视觉token剪枝下的证据保留情况与推理成本。\n相关性：对应视觉token剪枝+效率分析，创新在于从证据保留角度重新评估剪枝，对VLM边缘部署有参考价值。"
-        }
-      ],
-      "wordcloud": "wordcloud_edge_ai.png"
-    },
-    "agent_memory": {
-      "name_zh": "Agent Memory",
-      "name_en": "Agent Memory",
-      "count": 9,
-      "papers": [
-        {
-          "id": "2612.01955v1",
-          "title": "When to End, Which to Invoke Next: Transition-Aware Tokenized Procedural Memory for LLMs",
-          "abstract": "One-Token Procedural Memory TokMem has recently emerged as a parameter-efficient paradigm for storing and reusing task-solving procedures in large language models (LLMs), where each procedure is encoded as a compact memory token. This paper investigates a more challenging scenario in which a LLM must reliably orchestrate a sequence of consecutive procedure recalls within a single generation. We identify a fundamental limitation of TokMem-style procedure chaining: while memory tokens provide explicit entry points to individual procedures, the transitions between procedures remain implicit. This",
-          "authors": [
-            "Ruochen Cui",
-            "Qianqian Xu",
-            "Shilong Bao",
-            "Boyu Han",
-            "Zhiyong Yang"
-          ],
-          "published": "2026-12-01",
-          "categories": [
+            "cs.DC",
             "cs.AI",
-            "cs.LG"
+            "cs.CL"
           ],
           "comment": "",
           "venue": "",
-          "link": "https://arxiv.org/abs/2612.01955v1",
-          "pdf": "https://arxiv.org/pdf/2612.01955v1",
+          "link": "https://arxiv.org/abs/2612.04294v1",
+          "pdf": "https://arxiv.org/pdf/2612.04294v1",
           "priority": "高",
-          "problem_zh": "LLM如何以参数高效的方式存储和复用任务求解程序，并决定何时结束、调用哪个程序。",
-          "method_zh": "提出TokMem，将每个程序编码为紧凑的memory token，实现参数高效的程序化记忆存储与复用。",
-          "relevance_zh": "直接涉及LLM agent的tokenized memory与token经济，紧凑memory token降低recall时的context开销，契合TE轴。",
-          "summary_zh": "问题：LLM如何以参数高效的方式存储和复用任务求解程序，并决定何时结束、调用哪个程序。\n方法：提出TokMem，将每个程序编码为紧凑的memory token，实现参数高效的程序化记忆存储与复用。\n相关性：直接涉及LLM agent的tokenized memory与token经济，紧凑memory token降低recall时的context开销，契合TE轴。"
+          "problem_zh": "投机解码中单个请求的草稿token会拖慢整个batch的解码步长，造成外部性开销。",
+          "method_zh": "提出Cadence框架，对LLM serving中的投机外部性进行调控，平衡单请求与批吞吐的投机收益。",
+          "relevance_zh": "直接涉及LLM serving与投机解码优化，属于推理优化技术类，与on-device/serving效率高度相关。",
+          "summary_zh": "问题：投机解码中单个请求的草稿token会拖慢整个batch的解码步长，造成外部性开销。\n方法：提出Cadence框架，对LLM serving中的投机外部性进行调控，平衡单请求与批吞吐的投机收益。\n相关性：直接涉及LLM serving与投机解码优化，属于推理优化技术类，与on-device/serving效率高度相关。"
         },
         {
-          "id": "2612.01586v1",
-          "title": "PRISM: Persistent Recursive Implicit Stream Memory for Gaming VLA",
-          "abstract": "Vision-language-action (VLA) agents in 3D games need to retain past cues and track task progress, yet processing long visual histories increases latency and hinders real-time control. Existing approaches struggle to preserve this history in compact representations that can be updated continuously. Inspired by human memory's selective retention and forgetting across timescales, we present PRISM (Persistent Recursive Implicit Stream Memory), a memory-augmented VLA framework for real-time game control. Its Recursive Memory-Former (ReMe-Former) uses task instructions and stored memory to encode ob",
+          "id": "2612.03651v1",
+          "title": "AutoCache: Agentic Search for LLM Prefix Cache Compression",
+          "abstract": "Storing and reusing computed states allows LLM serving systems to avoid redundant prefill computation for shared prefixes, reducing time to first token. As context lengths and the number of reusable prefixes grow, however, limited cache capacity forces evictions and expensive recomputation, making storage efficiency critical. This challenge is further complicated by modern hybrid architectures that maintain recurrent and sliding-window states in addition to KV caches, requiring compression strategies that account for model architecture, workload characteristics, and reconstruction cost. We pre",
           "authors": [
-            "Kailing Li",
-            "Ruoxuan Zhang",
-            "Zheyuan Zhou",
-            "Liang Du",
-            "Yuqian Fu"
+            "Chi-Chih Chang",
+            "Chien-Yu Lin",
+            "Yahya Emara",
+            "Ziang Song",
+            "Zihao Lin"
           ],
-          "published": "2026-12-01",
+          "published": "2026-12-02",
           "categories": [
             "cs.AI"
           ],
           "comment": "",
           "venue": "",
-          "link": "https://arxiv.org/abs/2612.01586v1",
-          "pdf": "https://arxiv.org/pdf/2612.01586v1",
+          "link": "https://arxiv.org/abs/2612.03651v1",
+          "pdf": "https://arxiv.org/pdf/2612.03651v1",
           "priority": "高",
-          "problem_zh": "3D游戏VLA agent需保留长视觉历史，但处理长历史增加延迟、妨碍实时控制。",
-          "method_zh": "提出PRISM持久递归隐式流记忆，用可连续更新的紧凑表示保留历史，降低长视觉历史的推理延迟。",
-          "relevance_zh": "面向实时控制的紧凑隐式记忆表示，直接对应LC潜在压缩与SA边缘/实时部署的计算效率诉求。",
-          "summary_zh": "问题：3D游戏VLA agent需保留长视觉历史，但处理长历史增加延迟、妨碍实时控制。\n方法：提出PRISM持久递归隐式流记忆，用可连续更新的紧凑表示保留历史，降低长视觉历史的推理延迟。\n相关性：面向实时控制的紧凑隐式记忆表示，直接对应LC潜在压缩与SA边缘/实时部署的计算效率诉求。"
+          "problem_zh": "上下文增长导致前缀缓存容量受限，频繁驱逐与重算拖慢LLM serving的首token延迟。",
+          "method_zh": "提出AutoCache，用agentic搜索为LLM前缀缓存压缩自动寻找策略，减少重算与内存占用。",
+          "relevance_zh": "KV cache优化+LLM serving，属于推理优化与系统调度类，契合用户对serving/memory的兴趣。",
+          "summary_zh": "问题：上下文增长导致前缀缓存容量受限，频繁驱逐与重算拖慢LLM serving的首token延迟。\n方法：提出AutoCache，用agentic搜索为LLM前缀缓存压缩自动寻找策略，减少重算与内存占用。\n相关性：KV cache优化+LLM serving，属于推理优化与系统调度类，契合用户对serving/memory的兴趣。"
         },
         {
-          "id": "2612.00825v1",
-          "title": "How Does Soft Context Compression Adapt to New Knowledge? Test-Time Refinement on Top of Supervised Training",
-          "abstract": "Retrieval-augmented generation is particularly important when answering questions that require up-to-date or previously unseen information. Soft context compression represents each retrieved passage with a small set of vectors and can approach raw-passage performance on standard Wikipedia QA benchmarks. However, it remains unclear how well these compressors handle new information and unfamiliar sources. We evaluate compressors on three kinds of new information, namely knowledge updates, newly emerging real-world events, and unfamiliar web sources. Across these settings, compression loses the e",
+          "id": "2612.02985v1",
+          "title": "LinearSpec: Drafting from the Target's Memory for Long-Context Speculative Decoding in Hybrid Vision-Language Models",
+          "abstract": "Speculative decoding speeds up vision-language models (VLMs) without changing their outputs, but block drafters such as DFlash scale poorly with context: each keeps its own key-value (KV) cache of the prompt, which costs GPU memory and prefill, and its acceptance falls as documents grow. Hybrid VLMs already hold a memory of the context: the fixed-size states of their Gated DeltaNet (GDN) layers and the KV caches of a few full-attention layers. We propose LinearSpec, a drafter that reads this memory in place instead of building its own. Its four layers start from the target VLM's top four (thre",
           "authors": [
-            "Yu-Chi Lin",
-            "Pin-Zu Li",
-            "Keng-Chi Liu",
-            "Yun-Nung Chen"
+            "Haiyu Wang",
+            "Sai Qian Zhang",
+            "Steven Li"
+          ],
+          "published": "2026-12-02",
+          "categories": [
+            "cs.LG",
+            "cs.CV"
+          ],
+          "comment": "",
+          "venue": "",
+          "link": "https://arxiv.org/abs/2612.02985v1",
+          "pdf": "https://arxiv.org/pdf/2612.02985v1",
+          "priority": "高",
+          "problem_zh": "块级草稿器在长上下文VLM中KV缓存开销大且接受率随文档增长而下降。",
+          "method_zh": "提出LinearSpec，从目标模型内存中草稿，避免草稿器独立KV缓存，提升长上下文VLM投机解码效率。",
+          "relevance_zh": "VLM+投机解码+KV缓存优化，直接命中推理优化技术类与VLM边缘部署方向。",
+          "summary_zh": "问题：块级草稿器在长上下文VLM中KV缓存开销大且接受率随文档增长而下降。\n方法：提出LinearSpec，从目标模型内存中草稿，避免草稿器独立KV缓存，提升长上下文VLM投机解码效率。\n相关性：VLM+投机解码+KV缓存优化，直接命中推理优化技术类与VLM边缘部署方向。"
+        },
+        {
+          "id": "2612.02898v1",
+          "title": "$μ$Smith: An Agentic Factory for the Fastest Specialized LLM Serving Engines",
+          "abstract": "Software engineering has long been organized around the scarcity of human expert effort, which leads to generality and modularity that split systems into abstraction layers. As a prime example, general-purpose LLM serving engines such as vLLM and SGLang are split into reusable components to support many models, hardware and use cases from the same codebase. Yet peak performance requires specialization across the boundaries, and general-purpose engines leave much performance on the table. We show that coding agents resolve this tension by circumventing the underlying scarcity of human expert ef",
+          "authors": [
+            "Yaoyao Ding",
+            "Qidong Su",
+            "Baorun Mu",
+            "Yang Hu",
+            "Zihao Ye"
+          ],
+          "published": "2026-12-01",
+          "categories": [
+            "cs.DC",
+            "cs.SE"
+          ],
+          "comment": "",
+          "venue": "",
+          "link": "https://arxiv.org/abs/2612.02898v1",
+          "pdf": "https://arxiv.org/pdf/2612.02898v1",
+          "priority": "高",
+          "problem_zh": "通用LLM serving引擎为通用性牺牲性能，专家人力稀缺难以定制最优引擎。",
+          "method_zh": "提出μSmith，一个agentic工厂自动生成最快的专用LLM serving引擎，替代手工模块化设计。",
+          "relevance_zh": "LLM serving系统优化，契合用户对serving/inference/adaptive的核心兴趣。",
+          "summary_zh": "问题：通用LLM serving引擎为通用性牺牲性能，专家人力稀缺难以定制最优引擎。\n方法：提出μSmith，一个agentic工厂自动生成最快的专用LLM serving引擎，替代手工模块化设计。\n相关性：LLM serving系统优化，契合用户对serving/inference/adaptive的核心兴趣。"
+        },
+        {
+          "id": "2612.03021v1",
+          "title": "Multi-Signal Internal-State Online Quality Monitoring for LLM Serving",
+          "abstract": "Internal-state probes can flag hallucinations, unsafe outputs, and prompt injections while an LLM is still generating, at a fraction of the cost of text judges. Production deployments need many such probes at once, chosen per request and reading different layers and tokens. Yet serving engines replay CUDA graphs over continuously batched requests, leaving no clean way to reach activations: host hooks give up graph replay, in-graph probe kernels slow every decoding step, and data-collection layers copy fixed layers whether or not any monitor needs them. We present MISO (\\emph{Multi-Signal Inter",
+          "authors": [
+            "Yibo Zhao",
+            "Nengneng Yu",
+            "Sixian Xiong",
+            "Yunze Zhao",
+            "Zaoxing Liu"
+          ],
+          "published": "2026-12-02",
+          "categories": [
+            "cs.LG",
+            "cs.DC"
+          ],
+          "comment": "",
+          "venue": "",
+          "link": "https://arxiv.org/abs/2612.03021v1",
+          "pdf": "https://arxiv.org/pdf/2612.03021v1",
+          "priority": "高",
+          "problem_zh": "生产LLM serving需同时运行多个内部状态探针做质量监控，但引擎替换探针成本高。",
+          "method_zh": "提出多信号内部状态在线质量监控，按请求选择不同层与token的探针，降低serving监控开销。",
+          "relevance_zh": "LLM serving系统与在线监控，属于系统调度与建模类，契合serving/adaptive偏好。",
+          "summary_zh": "问题：生产LLM serving需同时运行多个内部状态探针做质量监控，但引擎替换探针成本高。\n方法：提出多信号内部状态在线质量监控，按请求选择不同层与token的探针，降低serving监控开销。\n相关性：LLM serving系统与在线监控，属于系统调度与建模类，契合serving/adaptive偏好。"
+        },
+        {
+          "id": "2612.03959v1",
+          "title": "VP-OBS: Visual Token Pruning with Multi-Objective Optimal Brain Surgeon",
+          "abstract": "Visual token pruning reduces the prefill computation and KV-cache cost of multimodal language models, but selecting a compact subset alone does not account for changes in visual coverage and attention aggregation. We propose VP-OBS, which models visual token pruning as coupled selection and compensation through its structural correspondence with the deletion--compensation principle of Optimal Brain Surgeon (OBS). A shared reconstruction objective captures visual coverage, attention normalization, and the fixed-reference output response. For selection, conditional kernel coverage iteratively fa",
+          "authors": [
+            "Shiwen Wang",
+            "Pengxiang Zhao",
+            "Xing Li",
+            "Xianzhi Yu",
+            "Yaoyuan Wang"
+          ],
+          "published": "2026-12-02",
+          "categories": [
+            "cs.CV",
+            "cs.LG",
+            "math.OC"
+          ],
+          "comment": "",
+          "venue": "",
+          "link": "https://arxiv.org/abs/2612.03959v1",
+          "pdf": "https://arxiv.org/pdf/2612.03959v1",
+          "priority": "高",
+          "problem_zh": "视觉token剪枝仅选子集未考虑视觉覆盖与注意力聚合变化，影响VLM效率与质量。",
+          "method_zh": "提出VP-OBS，将视觉token剪枝建模为耦合的选择与补偿问题，用多目标最优脑外科手术式剪枝。",
+          "relevance_zh": "visual token pruning+KV cache优化，直接命中推理优化技术类，契合VLM边缘部署。",
+          "summary_zh": "问题：视觉token剪枝仅选子集未考虑视觉覆盖与注意力聚合变化，影响VLM效率与质量。\n方法：提出VP-OBS，将视觉token剪枝建模为耦合的选择与补偿问题，用多目标最优脑外科手术式剪枝。\n相关性：visual token pruning+KV cache优化，直接命中推理优化技术类，契合VLM边缘部署。"
+        },
+        {
+          "id": "2612.03029v1",
+          "title": "Local Affine Quantization for KV Caches: From Shared Ranges to Prediction Error",
+          "abstract": "Local four-bit KV-cache quantization preserves language-model quality on some models and fails severely on others. Across eight models, we find small value penalties but widely varying key sensitivity. We investigate a source of this variation: persistent channel offsets that consume a shared key range. A fixed offset cancels in exact softmax attention, yet rounding can turn it into position-varying error that changes relative logits. Native-key measurements show that rare rounding-code changes account for substantial temporal-error energy. In two biased architectures, the rotated key-projecti",
+          "authors": [
+            "Shrey Shah",
+            "Rohith Kukkala"
+          ],
+          "published": "2026-12-02",
+          "categories": [
+            "cs.LG"
+          ],
+          "comment": "",
+          "venue": "",
+          "link": "https://arxiv.org/abs/2612.03029v1",
+          "pdf": "https://arxiv.org/pdf/2612.03029v1",
+          "priority": "中",
+          "problem_zh": "局部4-bit KV缓存量化在部分模型上严重失效，源于持久通道偏移消耗共享key范围。",
+          "method_zh": "提出局部仿射量化，从共享范围转向预测误差建模，改善KV缓存量化在不同模型上的鲁棒性。",
+          "relevance_zh": "KV cache量化优化，属于推理优化技术类，与memory/efficient偏好相关。",
+          "summary_zh": "问题：局部4-bit KV缓存量化在部分模型上严重失效，源于持久通道偏移消耗共享key范围。\n方法：提出局部仿射量化，从共享范围转向预测误差建模，改善KV缓存量化在不同模型上的鲁棒性。\n相关性：KV cache量化优化，属于推理优化技术类，与memory/efficient偏好相关。"
+        },
+        {
+          "id": "2612.01782v1",
+          "title": "AlignKV: Exact Evidence Recovery via Future-Use Distillation and Block-Aligned KV Selection",
+          "abstract": "KV cache compression reduces the memory footprint and memory-access overhead of long-context LLM inference while often preserving aggregate inference quality. Most existing methods rely on hand-crafted heuristics, such as accumulated attention scores or fixed positional rules, to estimate token importance and evict low-value tokens. However, our empirical analysis shows that token-level retention decisions can disrupt the continuity of critical evidence, leaving low-redundancy spans incomplete and often fragmented, coinciding with poor exact-recall performance. We refer to this structured fail",
+          "authors": [
+            "Shanchen Pang",
+            "Junyi Li",
+            "Chenhao Zhang",
+            "Xiaojian Liao",
+            "Meng Han"
+          ],
+          "published": "2026-12-01",
+          "categories": [
+            "cs.LG"
+          ],
+          "comment": "",
+          "venue": "",
+          "link": "https://arxiv.org/abs/2612.01782v1",
+          "pdf": "https://arxiv.org/pdf/2612.01782v1",
+          "priority": "中",
+          "problem_zh": "现有KV缓存压缩依赖手工启发式估计token重要性，难以精确恢复证据。",
+          "method_zh": "提出AlignKV，通过未来使用蒸馏与块对齐KV选择实现精确证据恢复，降低长上下文推理内存。",
+          "relevance_zh": "KV cache压缩优化，属于推理优化技术类，契合memory/efficient兴趣。",
+          "summary_zh": "问题：现有KV缓存压缩依赖手工启发式估计token重要性，难以精确恢复证据。\n方法：提出AlignKV，通过未来使用蒸馏与块对齐KV选择实现精确证据恢复，降低长上下文推理内存。\n相关性：KV cache压缩优化，属于推理优化技术类，契合memory/efficient兴趣。"
+        },
+        {
+          "id": "2612.04034v1",
+          "title": "Sequential Stopping Rules for LLM Reasoning",
+          "abstract": "Long-context reasoning in large language models (LLMs) is sequential evidence accumulation: each added sample, token, or step contributes information, and when computation is costly, deciding when to stop is a statistical problem. Existing heuristics (fixed budgets, confidence thresholds, entropy-based early exit) lack formal guarantees. We develop a framework grounded in classical sequential analysis, testing whether accumulated evidence has positive drift, with Type I error controlled at any data-dependent stopping time via Ville's inequality. We study two test supermartingales: a Beta-mixtu",
+          "authors": [
+            "Terence D. Agbeyegbe",
+            "Toneukarin G. Agbeyegbe"
+          ],
+          "published": "2026-12-02",
+          "categories": [
+            "stat.ME",
+            "cs.CL",
+            "cs.LG",
+            "stat.ML"
+          ],
+          "comment": "",
+          "venue": "",
+          "link": "https://arxiv.org/abs/2612.04034v1",
+          "pdf": "https://arxiv.org/pdf/2612.04034v1",
+          "priority": "中",
+          "problem_zh": "长上下文LLM推理计算昂贵，何时停止采样/推理是统计决策问题，现有启发式不足。",
+          "method_zh": "提出序列停止规则，将LLM推理的证据累积建模为统计停止问题，自适应决定停止时机。",
+          "relevance_zh": "推理决策+stochastic建模，契合用户对stochastic建模与adaptive推理的兴趣。",
+          "summary_zh": "问题：长上下文LLM推理计算昂贵，何时停止采样/推理是统计决策问题，现有启发式不足。\n方法：提出序列停止规则，将LLM推理的证据累积建模为统计停止问题，自适应决定停止时机。\n相关性：推理决策+stochastic建模，契合用户对stochastic建模与adaptive推理的兴趣。"
+        },
+        {
+          "id": "2612.00909v1",
+          "title": "Evaluating KV-Cache Eviction Policies for LLM Agents: The Effect on the Shared System Prompt",
+          "abstract": "Large Language Model (LLM) agents run long sessions that all begin with the same system prompt, which holds the agent's instructions and the documentation of its tools. Serving engines store this shared prefix once for all sessions, so removing it from the key-value (KV) cache of one session frees no memory, but the session loses the documentation that the agent needs to call its tools. Published KV-cache eviction policies treat every cached token the same way against the memory budget, so they remove the shared prefix like any other text. In this paper, we measure seven published eviction pol",
+          "authors": [
+            "Hriday Ampavatina",
+            "Magdalini Eirinaki"
           ],
           "published": "2026-12-01",
           "categories": [
@@ -328,168 +246,98 @@
           ],
           "comment": "",
           "venue": "",
-          "link": "https://arxiv.org/abs/2612.00825v1",
-          "pdf": "https://arxiv.org/pdf/2612.00825v1",
+          "link": "https://arxiv.org/abs/2612.00909v1",
+          "pdf": "https://arxiv.org/pdf/2612.00909v1",
+          "priority": "中",
+          "problem_zh": "LLM agent长会话共享系统提示前缀，KV缓存驱逐策略对共享前缀的影响未被评估。",
+          "method_zh": "系统评估多种KV缓存驱逐策略对共享系统提示的影响，为agent serving的缓存管理提供指导。",
+          "relevance_zh": "KV cache优化+LLM serving调度，契合serving/memory与agent相关偏好。",
+          "summary_zh": "问题：LLM agent长会话共享系统提示前缀，KV缓存驱逐策略对共享前缀的影响未被评估。\n方法：系统评估多种KV缓存驱逐策略对共享系统提示的影响，为agent serving的缓存管理提供指导。\n相关性：KV cache优化+LLM serving调度，契合serving/memory与agent相关偏好。"
+        }
+      ],
+      "wordcloud": "wordcloud_edge_ai.png"
+    },
+    "agent_memory": {
+      "name_zh": "Agent Memory",
+      "name_en": "Agent Memory",
+      "count": 3,
+      "papers": [
+        {
+          "id": "2612.03541v1",
+          "title": "Schema-Mem: Structured and Evolving Memory for Long-term Conversational Knowledge",
+          "abstract": "Long-term conversational agents require memory systems that continuously acquire and maintain user-specific knowledge from unstructured dialogue histories. Existing LLM memory solutions often rely on flat text storage or coarse summaries, which suffer from redundancy and weak factual grounding, making it difficult to reason over evolving information in long-term interactions. To address this issue, we propose \\textit{Schema-Mem}, a structured and evolving memory framework inspired by Schema Theory in cognitive psychology, which represents conversational knowledge as fact-level schema units. Sc",
+          "authors": [
+            "Jiajun Zhu",
+            "Kai Zhang",
+            "Meikai Bao",
+            "Ye Liu",
+            "Yalong He"
+          ],
+          "published": "2026-12-02",
+          "categories": [
+            "cs.CL"
+          ],
+          "comment": "",
+          "venue": "",
+          "link": "https://arxiv.org/abs/2612.03541v1",
+          "pdf": "https://arxiv.org/pdf/2612.03541v1",
           "priority": "高",
-          "problem_zh": "软上下文压缩在遇到新知识时性能下降，需在测试时适配以保持压缩效率与效果。",
-          "method_zh": "在监督训练之上做测试时精炼，用少量向量表示检索段落，在保持压缩比的同时逼近原始段落性能。",
-          "relevance_zh": "软上下文压缩即latent memory tokens，直接关系recall时的token成本与压缩比权衡，契合LC轴。",
-          "summary_zh": "问题：软上下文压缩在遇到新知识时性能下降，需在测试时适配以保持压缩效率与效果。\n方法：在监督训练之上做测试时精炼，用少量向量表示检索段落，在保持压缩比的同时逼近原始段落性能。\n相关性：软上下文压缩即latent memory tokens，直接关系recall时的token成本与压缩比权衡，契合LC轴。"
+          "problem_zh": "长期对话agent需要从非结构化对话中持续获取用户知识，现有扁平文本存储或粗摘要存在冗余和事实基础弱的问题。",
+          "method_zh": "提出Schema-Mem，用结构化、可演化的schema组织长期对话记忆，减少冗余并增强事实 grounding，提升检索与维护效率。",
+          "relevance_zh": "直接对应TE轴的结构化/层次化记忆与检索优化，核心创新是用schema替代扁平存储以降低recall时的token开销。",
+          "summary_zh": "问题：长期对话agent需要从非结构化对话中持续获取用户知识，现有扁平文本存储或粗摘要存在冗余和事实基础弱的问题。\n方法：提出Schema-Mem，用结构化、可演化的schema组织长期对话记忆，减少冗余并增强事实 grounding，提升检索与维护效率。\n相关性：直接对应TE轴的结构化/层次化记忆与检索优化，核心创新是用schema替代扁平存储以降低recall时的token开销。"
         },
         {
-          "id": "2612.01942v1",
-          "title": "KuaFu-Credit: Reward-Penalty Decoupling and Turn-Level Differencing for Credit Assignment in Long-Horizon RL with Lifelong User Memory",
-          "abstract": "Advertising, recommendation, and commercial agents require reusable user understanding, yet implicit user behavior is noisy and fragmented. Lifelong user memory distills this behavior into traceable facts and incrementally aggregates them into structured memory objects. This is a long-horizon, multi-turn decision-making task. Conventional GRPO assigns a shared trajectory-level reward, obscuring individual turns' contributions, carrying over scores from inherited memory, and entangling quality with penalties. We propose KuaFu-Credit, a reward-penalty-decoupled framework for turn-level credit as",
+          "id": "2612.03679v1",
+          "title": "LEAN: Lightweight Evidence Extraction for Advanced Context Compression through Goal-aligned Training",
+          "abstract": "Effective context compression for Retrieval-Augmented Generation (RAG) requires a careful balance among three competing objectives: preserving evidence for accurate answer generation, achieving substantial context reduction, and minimizing latency introduced by the compression process. However, existing approaches struggle to harmonize these aspects, relying either on heuristic supervision or on large language models (LLMs), which fail to serve sufficient compression and incur considerable latency overhead. In this paper, we introduce LEAN, a lightweight, goal-aligned context compression frame",
           "authors": [
-            "Lin Zhu",
-            "Jiahao Hui",
-            "Junxiu Chen",
-            "Xining Ran",
-            "Qiujia Ji"
+            "Seungyoon Lee",
+            "Seongtae Hong",
+            "Sungbin Han",
+            "Jungseob Lee",
+            "Chanjun Park"
           ],
-          "published": "2026-12-01",
+          "published": "2026-12-02",
           "categories": [
-            "cs.LG",
             "cs.CL",
-            "cs.IR"
-          ],
-          "comment": "",
-          "venue": "",
-          "link": "https://arxiv.org/abs/2612.01942v1",
-          "pdf": "https://arxiv.org/pdf/2612.01942v1",
-          "priority": "中",
-          "problem_zh": "长时程RL中终身用户记忆的信用分配困难，隐式行为噪声大且碎片化。",
-          "method_zh": "提出KuaFu-Credit，通过奖励-惩罚解耦与轮次级差分进行信用分配，将行为蒸馏为结构化记忆对象。",
-          "relevance_zh": "涉及有显式终身记忆的RL agent与结构化记忆聚合，但效率分析非核心，相关性中等。",
-          "summary_zh": "问题：长时程RL中终身用户记忆的信用分配困难，隐式行为噪声大且碎片化。\n方法：提出KuaFu-Credit，通过奖励-惩罚解耦与轮次级差分进行信用分配，将行为蒸馏为结构化记忆对象。\n相关性：涉及有显式终身记忆的RL agent与结构化记忆聚合，但效率分析非核心，相关性中等。"
-        },
-        {
-          "id": "2612.01503v1",
-          "title": "DC-Bench: Does Agent Memory Keep What Decisions Depend On?",
-          "abstract": "LLM agents performing multi-step tasks often need earlier observations or action outcomes that are no longer available in the current observation. We call this information decision-critical when changing its value changes the correct next action while the task and current observation remain fixed. Existing memory benchmarks evaluate information recovery or task execution, but do not systematically check whether changing the earlier information being tested changes the correct next action. We introduce the Decision-Critical Memory Benchmark (DC-Bench), containing 800 trajectory pairs across eig",
-          "authors": [
-            "Leon Oks",
-            "Kelvin Li",
-            "Wei Lin",
-            "Dhruv Pendharkar",
-            "Leonid Karlinsky"
-          ],
-          "published": "2026-12-01",
-          "categories": [
             "cs.AI"
           ],
           "comment": "",
           "venue": "",
-          "link": "https://arxiv.org/abs/2612.01503v1",
-          "pdf": "https://arxiv.org/pdf/2612.01503v1",
-          "priority": "中",
-          "problem_zh": "LLM agent多步任务中，当前观测缺失决策关键信息，需评估记忆是否保留决策依赖内容。",
-          "method_zh": "提出DC-Bench基准，定义decision-critical信息并系统评测agent记忆对决策关键内容的保留能力。",
-          "relevance_zh": "聚焦agent memory的recall有效性评估，为记忆召回质量提供度量，但缺少直接计算效率分析。",
-          "summary_zh": "问题：LLM agent多步任务中，当前观测缺失决策关键信息，需评估记忆是否保留决策依赖内容。\n方法：提出DC-Bench基准，定义decision-critical信息并系统评测agent记忆对决策关键内容的保留能力。\n相关性：聚焦agent memory的recall有效性评估，为记忆召回质量提供度量，但缺少直接计算效率分析。"
+          "link": "https://arxiv.org/abs/2612.03679v1",
+          "pdf": "https://arxiv.org/pdf/2612.03679v1",
+          "priority": "高",
+          "problem_zh": "RAG上下文压缩需在保留证据、大幅压缩上下文和降低压缩延迟三者间取得平衡，现有方法难以兼顾。",
+          "method_zh": "提出LEAN，通过目标对齐训练实现轻量级证据抽取式上下文压缩，在保持答案准确性的同时显著降低上下文长度与压缩延迟。",
+          "relevance_zh": "对应TE轴的摘要/prompt压缩与定量cost-performance权衡，创新点是面向延迟的轻量证据抽取压缩。",
+          "summary_zh": "问题：RAG上下文压缩需在保留证据、大幅压缩上下文和降低压缩延迟三者间取得平衡，现有方法难以兼顾。\n方法：提出LEAN，通过目标对齐训练实现轻量级证据抽取式上下文压缩，在保持答案准确性的同时显著降低上下文长度与压缩延迟。\n相关性：对应TE轴的摘要/prompt压缩与定量cost-performance权衡，创新点是面向延迟的轻量证据抽取压缩。"
         },
         {
-          "id": "2611.41580v1",
-          "title": "OmniMemBench: Towards Scalable Evaluation of Long-Term Omni-Modal Agent Memory",
-          "abstract": "Multimodal agents that interact with users over days or months must remember not only what was said, but also what was shown, heard, and played. Current memory benchmarks offer limited modality coverage and often rely on aggregate scores that conflate retrieval and answer-generation errors. We introduce OmniMemBench, a long-term memory benchmark of multi-session dialogues that interleave images, audio, and video, with 103 characters and 6,655 QAs across eight task types and four context tiers. An anti-leakage pipeline filters out questions that a text-only model can answer from the dialogue al",
+          "id": "2611.34290v1",
+          "title": "StateWeaver: Multi-Agent Coordination of Story-State Transitions for Long-Horizon Video Generation",
+          "abstract": "Modern video foundation models generate high-quality short clips, but preserving long-video consistency and correctly depicting event-driven state changes remain challenging. Existing agentic workflows face these challenges because continual planning and repair accumulate context, while reference updates remain limited. We introduce StateWeaver, which combines Active States and Hierarchical Collaboration to connect review-driven visual reference updates with cross-shot state inheritance. Active States translate state discrepancies identified during review into concrete visual asset requirement",
           "authors": [
-            "Junhan Shi",
-            "Qiyi Wang",
-            "Zhenning Shi",
-            "Xiongwei Wu",
-            "Ming Ma"
+            "Modi Jin",
+            "Xuying Zhang",
+            "Yijing Guo",
+            "Haoran Li",
+            "Yanwen Ma"
           ],
-          "published": "2026-11-30",
+          "published": "2026-11-25",
           "categories": [
-            "cs.AI"
-          ],
-          "comment": "",
-          "venue": "",
-          "link": "https://arxiv.org/abs/2611.41580v1",
-          "pdf": "https://arxiv.org/pdf/2611.41580v1",
-          "priority": "中",
-          "problem_zh": "多模态agent长期记忆评测模态覆盖有限，且聚合分数混淆检索与生成错误。",
-          "method_zh": "提出OmniMemBench，构建可扩展的长时程全模态agent记忆评测，分离检索与答案生成误差。",
-          "relevance_zh": "面向长时程多模态agent记忆的可扩展评测，关联SA轴，但偏评测而非效率优化。",
-          "summary_zh": "问题：多模态agent长期记忆评测模态覆盖有限，且聚合分数混淆检索与生成错误。\n方法：提出OmniMemBench，构建可扩展的长时程全模态agent记忆评测，分离检索与答案生成误差。\n相关性：面向长时程多模态agent记忆的可扩展评测，关联SA轴，但偏评测而非效率优化。"
-        },
-        {
-          "id": "2611.40794v1",
-          "title": "MemRR: Benchmarking Cross-Modal Referential Reasoning in Long-Term Multimodal Memory",
-          "abstract": "With the advancement of multimodal agents, existing benchmarks primarily focus on fact retrieval and aggregation, overlooking whether agents can maintain persistent associations among objects or events, and resolve evolving references across long-term interactions. To address this gap, we introduce MemRR, a new benchmark for cross-modal referential reasoning in long-term multimodal memory, comprising 10 scenarios and 2,271 QA pairs. MemRR extends the fact retrieval paradigm toward cross-modal entity association and dynamic semantic reasoning, requiring agents to resolve references and establis",
-          "authors": [
-            "Kaiyan Lei",
-            "Jiayi Wang",
-            "Yuxuan chen",
-            "Kun Shao",
-            "Xule Liu"
-          ],
-          "published": "2026-11-30",
-          "categories": [
-            "cs.AI"
-          ],
-          "comment": "",
-          "venue": "",
-          "link": "https://arxiv.org/abs/2611.40794v1",
-          "pdf": "https://arxiv.org/pdf/2611.40794v1",
-          "priority": "中",
-          "problem_zh": "多模态agent长期交互中能否维持对象/事件的持久关联并解析演化指代尚不清楚。",
-          "method_zh": "提出MemRR基准，评测长时程多模态记忆中的跨模态指代推理与持久关联维护能力。",
-          "relevance_zh": "涉及长期多模态记忆的持久关联，关联SA长时程轴，但为基准评测、无效率定量分析。",
-          "summary_zh": "问题：多模态agent长期交互中能否维持对象/事件的持久关联并解析演化指代尚不清楚。\n方法：提出MemRR基准，评测长时程多模态记忆中的跨模态指代推理与持久关联维护能力。\n相关性：涉及长期多模态记忆的持久关联，关联SA长时程轴，但为基准评测、无效率定量分析。"
-        },
-        {
-          "id": "2611.41223v1",
-          "title": "Towards Trustworthy AI Agents through Ontologies, Knowledge Graphs and Agent Memory Management. A Joint Statement from the Olympia AI Data Infrastructure Summit 2026",
-          "abstract": "AI agents are evolving from conversational assistants into autonomous systems that reason, plan and act on behalf of people and organisations. Their weak points are increasingly found not in the language model itself but around it: in what the agent remembers, in how its knowledge is grounded, in how it shares knowledge with other agents, and in how much we can trust its actions. This white paper is the joint statement of the speakers and panelists of the Olympia AI Data Infrastructure Summit 2026 (Heraklion, Crete, 4--5 November 2026), which brought together researchers in knowledge represent",
-          "authors": [
-            "Yannis Tzitzikas",
-            "Nikos Ntarmos",
-            "Nick Bassiliades",
-            "Diego Calvanese",
-            "Georgios Chalkiadakis"
-          ],
-          "published": "2026-11-30",
-          "categories": [
-            "cs.AI"
-          ],
-          "comment": "",
-          "venue": "",
-          "link": "https://arxiv.org/abs/2611.41223v1",
-          "pdf": "https://arxiv.org/pdf/2611.41223v1",
-          "priority": "低",
-          "problem_zh": "自主AI agent的薄弱点在于记忆、知识 grounding 与治理，而非语言模型本身。",
-          "method_zh": "发布Olympia峰会联合声明，提出以本体、知识图谱与agent记忆管理构建可信agent的框架主张。",
-          "relevance_zh": "涉及agent记忆管理与知识图谱结构化，关联TE结构化记忆，但为立场声明、无计算效率贡献。",
-          "summary_zh": "问题：自主AI agent的薄弱点在于记忆、知识 grounding 与治理，而非语言模型本身。\n方法：发布Olympia峰会联合声明，提出以本体、知识图谱与agent记忆管理构建可信agent的框架主张。\n相关性：涉及agent记忆管理与知识图谱结构化，关联TE结构化记忆，但为立场声明、无计算效率贡献。"
-        },
-        {
-          "id": "2611.27689v2",
-          "title": "Embodied-Harness: Towards Recursive Self-Improvement for Robotic Manipulation",
-          "abstract": "Vision-language model (VLM)-based agents offer a promising approach to robotic manipulation, yet remain limited by inadequate memory organization, uncertain failure attribution, and limited reuse of execution experience. We propose Embodied-Harness, a dual-agent framework that improves manipulation by refining the execution harness without updating model parameters. The Actor interacts with the environment through a robot-control interface, while the Reflector converts execution evidence into reusable operational guidance. Hierarchical Memory Architecture maintains short-term execution context",
-          "authors": [
-            "Zhenxuan Fan",
-            "Zhuoya Wang",
-            "Yuqian Yuan",
-            "Wenqiao Zhang",
-            "Juncheng Li"
-          ],
-          "published": "2026-11-20",
-          "categories": [
-            "cs.RO",
-            "cs.AI",
             "cs.CV",
-            "cs.MA"
+            "cs.AI"
           ],
           "comment": "",
           "venue": "",
-          "link": "https://arxiv.org/abs/2611.27689v2",
-          "pdf": "https://arxiv.org/pdf/2611.27689v2",
-          "priority": "低",
-          "problem_zh": "VLM机器人操作agent受限于记忆组织不足、失败归因不确定与执行经验复用有限。",
-          "method_zh": "提出Embodied-Harness双agent框架，改进记忆组织与执行经验复用以实现递归自我改进。",
-          "relevance_zh": "涉及具身agent的记忆组织与经验复用，关联SA，但效率非核心、偏功能性设计。",
-          "summary_zh": "问题：VLM机器人操作agent受限于记忆组织不足、失败归因不确定与执行经验复用有限。\n方法：提出Embodied-Harness双agent框架，改进记忆组织与执行经验复用以实现递归自我改进。\n相关性：涉及具身agent的记忆组织与经验复用，关联SA，但效率非核心、偏功能性设计。"
+          "link": "https://arxiv.org/abs/2611.34290v1",
+          "pdf": "https://arxiv.org/pdf/2611.34290v1",
+          "priority": "中",
+          "problem_zh": "长视频生成中持续规划与修复导致上下文累积，难以保持长程一致性和事件驱动状态变化。",
+          "method_zh": "提出StateWeaver多agent协调框架，管理故事状态转移并控制参考上下文累积，缓解长程生成中的context膨胀问题。",
+          "relevance_zh": "对应SA轴多agent长程场景与上下文累积成本，创新点是用多agent状态协调控制recall上下文规模。",
+          "summary_zh": "问题：长视频生成中持续规划与修复导致上下文累积，难以保持长程一致性和事件驱动状态变化。\n方法：提出StateWeaver多agent协调框架，管理故事状态转移并控制参考上下文累积，缓解长程生成中的context膨胀问题。\n相关性：对应SA轴多agent长程场景与上下文累积成本，创新点是用多agent状态协调控制recall上下文规模。"
         }
       ],
       "wordcloud": "wordcloud_agent_memory.png"
@@ -497,206 +345,109 @@
     "edge_intelligence": {
       "name_zh": "Edge Intelligence",
       "name_en": "Edge Intelligence",
-      "count": 8,
+      "count": 4,
       "papers": [
         {
-          "id": "2612.01788v1",
-          "title": "Joint SAGIN Resource Allocation and Multi-Agent Path Finding for Digital-Twin-Supported Remote Robotic Applications",
-          "abstract": "Remote multi-robot missions require computation support and timely coordination despite limited terrestrial infrastructure. In this study, we develop a space--air--ground integrated network (SAGIN) framework for digital-twin-assisted multi-agent path finding. Cloud-hosted robot twins interact with environmental twins to execute PANAMA and deliver priorities and updated models for local inference via a Drone-BS and low-Earth-orbit backhaul. PANAMA priorities are mapped to bounded computation weights without altering application-level priorities. For fixed offloading and radio rates, we derive c",
+          "id": "2612.03186v1",
+          "title": "Language-Guided Vision-Token Selection for Communication-Efficient Split Inference of Vision-Language-Action Models",
+          "abstract": "Vision-Language-Action (VLA) models are too large to run continuously on a mobile robot, which makes split inference attractive: the robot keeps the vision encoder and offloads the large language model (LLM) and action head to an edge server. In this split, the vision tokens produced on the robot must be transmitted at every inference, and this traffic hinders split inference. This paper addresses this problem by selecting, before transmission, only the vision tokens relevant to the language instruction the robot already holds, without additional training of the policy. The instruction names t",
           "authors": [
-            "Irem Bor-Yaliniz",
-            "Arman Dogru",
-            "Georges Kaddoum"
+            "Takumi Majima",
+            "Takayuki Nishio"
           ],
-          "published": "2026-12-01",
+          "published": "2026-12-02",
           "categories": [
             "cs.RO",
+            "cs.LG",
             "cs.NI"
           ],
           "comment": "",
           "venue": "",
-          "link": "https://arxiv.org/abs/2612.01788v1",
-          "pdf": "https://arxiv.org/pdf/2612.01788v1",
+          "link": "https://arxiv.org/abs/2612.03186v1",
+          "pdf": "https://arxiv.org/pdf/2612.03186v1",
           "priority": "高",
-          "problem_zh": "地面基础设施受限时，远程多机器人任务缺乏计算支持与及时协同。",
-          "method_zh": "构建SAGIN框架结合数字孪生辅助多智能体路径规划，云托管机器人孪生与边缘交互，联合资源分配与路径寻优。",
-          "relevance_zh": "直接命中空天地一体化+边缘协同+多智能体调度，是卫星边缘网络与协同智能的核心交叉方向。",
-          "summary_zh": "问题：地面基础设施受限时，远程多机器人任务缺乏计算支持与及时协同。\n方法：构建SAGIN框架结合数字孪生辅助多智能体路径规划，云托管机器人孪生与边缘交互，联合资源分配与路径寻优。\n相关性：直接命中空天地一体化+边缘协同+多智能体调度，是卫星边缘网络与协同智能的核心交叉方向。"
+          "problem_zh": "VLA模型过大无法在移动机器人上持续运行，需要拆分推理以卸载LLM到边缘服务器。",
+          "method_zh": "提出语言引导的视觉token选择方法，在机器人端保留视觉编码器、将LLM和动作头卸载到边缘，通过语言引导筛选视觉token减少传输量，实现通信高效的拆分推理。",
+          "relevance_zh": "直接命中边缘拆分推理与通信-计算联合优化方向，且涉及VLM/VLA模型在边缘的部署，与用户卫星协同VLM、边缘LLM部署兴趣高度契合。",
+          "summary_zh": "问题：VLA模型过大无法在移动机器人上持续运行，需要拆分推理以卸载LLM到边缘服务器。\n方法：提出语言引导的视觉token选择方法，在机器人端保留视觉编码器、将LLM和动作头卸载到边缘，通过语言引导筛选视觉token减少传输量，实现通信高效的拆分推理。\n相关性：直接命中边缘拆分推理与通信-计算联合优化方向，且涉及VLM/VLA模型在边缘的部署，与用户卫星协同VLM、边缘LLM部署兴趣高度契合。"
         },
         {
-          "id": "2612.01295v1",
-          "title": "Recall Before Glimpse: A Memory-based Device-Cloud Collaborative System for Online Video Understanding on Mobile Devices",
-          "abstract": "Video Large Language Models (VideoLLMs) have demonstrated strong capabilities in online video understanding tasks and are increasingly deployed in mobile web applications. Existing edge-cloud collaborative systems select and upload query-relevant frames to cloud servers instead of transmitting the entire video stream upon query arrival. However, when deployed on mobile devices, these systems suffer severe performance degradation because they indiscriminately upload selected frames for every query over constrained uplink bandwidth. To address this challenge, this paper proposes Muse, a memory-b",
+          "id": "2612.03346v1",
+          "title": "Neuromorphic Integrated Sensing, Communication, and Computation: Sensing-Aware Polarity Coding of Spike-Based Waveforms for Split Inference",
+          "abstract": "This letter presents a neuromorphic integrated sensing, communication, and computation (ISCC) architecture mapping spiking neural network (SNN) activations to impulse-radio ultra-wideband waveforms with sensing-aware polarity coding. The design preserves spike values, support, and transmit energy. Compared with coding optimized on coordinate-shuffled SNN activations, it reduces mean normalized integrated sidelobe level by 42.6% and increases the probability of correctly ranging a weaker target by 9.8 percentage points at a 20-dB strong-to-weak power ratio. These results demonstrate that sensin",
           "authors": [
-            "Yihe Weng",
-            "Xichong Zhang",
-            "Yin Xu",
-            "He Sun",
-            "Luyao Gao"
+            "Yaya Etiabi",
+            "Wessam Ajib",
+            "El Mehdi Amhoud",
+            "Halima Elbiaze"
           ],
-          "published": "2026-12-01",
+          "published": "2026-12-02",
           "categories": [
-            "cs.MM",
-            "cs.AI",
-            "cs.LG"
-          ],
-          "comment": "",
-          "venue": "",
-          "link": "https://arxiv.org/abs/2612.01295v1",
-          "pdf": "https://arxiv.org/pdf/2612.01295v1",
-          "priority": "高",
-          "problem_zh": "移动端在线视频理解中，VideoLLM全帧上传云端带宽与延迟开销过大。",
-          "method_zh": "提出基于记忆的设备-云协同系统，先召回相关帧再上传云端，减少传输量并保持在线视频理解质量。",
-          "relevance_zh": "命中边缘LLM/VLM部署与设备-云协同推理，符合边缘AI模型部署与协同方向。",
-          "summary_zh": "问题：移动端在线视频理解中，VideoLLM全帧上传云端带宽与延迟开销过大。\n方法：提出基于记忆的设备-云协同系统，先召回相关帧再上传云端，减少传输量并保持在线视频理解质量。\n相关性：命中边缘LLM/VLM部署与设备-云协同推理，符合边缘AI模型部署与协同方向。"
-        },
-        {
-          "id": "2612.01152v1",
-          "title": "Seeing Sooner: Speculative Action Execution in Edge-Cloud Collaboration for AI Glasses",
-          "abstract": "AI glasses are emerging as always-available personal assistants that answer questions about what the wearer sees, which typically requires low response latency. However, each query takes several turns between a cloud vision-language model (VLM) and edge perception tools, and waiting for cloud replies takes 73% to 99% of the latency. While existing speculative schemes run predicted tools early, they often neglect the delay that wrong predictions impose on other wearers sharing the edge and cloud. To address these challenges, we propose QueueSpec, a queue-aware speculative execution framework th",
-          "authors": [
-            "Zhengru Fang",
-            "Xuanrui Zhu",
-            "Yanan Ma",
-            "Enqi Zhao",
-            "Chenghong Bian"
-          ],
-          "published": "2026-12-01",
-          "categories": [
-            "cs.NI"
-          ],
-          "comment": "",
-          "venue": "",
-          "link": "https://arxiv.org/abs/2612.01152v1",
-          "pdf": "https://arxiv.org/pdf/2612.01152v1",
-          "priority": "高",
-          "problem_zh": "AI眼镜查询需多轮云VLM与边缘感知交互，云端往返导致响应延迟高。",
-          "method_zh": "提出边缘-云协同的推测式动作执行机制，提前在边缘执行可预测动作以隐藏云端延迟，降低响应时延。",
-          "relevance_zh": "命中边缘-云协同VLM推理与延迟优化，与边缘智能推理优化高度相关。",
-          "summary_zh": "问题：AI眼镜查询需多轮云VLM与边缘感知交互，云端往返导致响应延迟高。\n方法：提出边缘-云协同的推测式动作执行机制，提前在边缘执行可预测动作以隐藏云端延迟，降低响应时延。\n相关性：命中边缘-云协同VLM推理与延迟优化，与边缘智能推理优化高度相关。"
-        },
-        {
-          "id": "2612.01860v1",
-          "title": "RectifyFlow: Plan Upfront, Rectify Selectively for Cost-Efficient Edge-Cloud Tool-Using Agents",
-          "abstract": "Tool-using agents increasingly rely on cloud LLMs to execute complex multi-step workflows, but repeated LLM calls incur substantial monetary cost. Edge-side small models (SMs) offer a cheaper alternative, yet their weaker reasoning can compromise execution quality. Edge-cloud collaboration therefore promises a better quality--cost trade-off, but existing approaches remain inefficient for tool use: iterative execution triggers frequent cloud interactions, while local decision errors can propagate through dependent operations and cause costly replanning. We propose RectifyFlow, a cost-efficient ",
-          "authors": [
-            "Weixiang Han",
-            "Linzhuang Zou",
-            "Yi Liu",
-            "Chenyang Si",
-            "Cong Wang"
-          ],
-          "published": "2026-12-01",
-          "categories": [
+            "eess.SP",
             "cs.AI"
           ],
           "comment": "",
           "venue": "",
-          "link": "https://arxiv.org/abs/2612.01860v1",
-          "pdf": "https://arxiv.org/pdf/2612.01860v1",
-          "priority": "高",
-          "problem_zh": "工具调用智能体反复调用云LLM成本高，边缘小模型推理弱影响执行质量。",
-          "method_zh": "提出RectifyFlow，先规划后选择性纠偏的边缘-云协作框架，用边缘小模型承担大部分步骤以降低云调用成本。",
-          "relevance_zh": "命中边缘LLM部署与边缘-云协同调度，符合边缘智能任务调度与LLM边缘部署方向。",
-          "summary_zh": "问题：工具调用智能体反复调用云LLM成本高，边缘小模型推理弱影响执行质量。\n方法：提出RectifyFlow，先规划后选择性纠偏的边缘-云协作框架，用边缘小模型承担大部分步骤以降低云调用成本。\n相关性：命中边缘LLM部署与边缘-云协同调度，符合边缘智能任务调度与LLM边缘部署方向。"
+          "link": "https://arxiv.org/abs/2612.03346v1",
+          "pdf": "https://arxiv.org/pdf/2612.03346v1",
+          "priority": "中",
+          "problem_zh": "神经形态ISCC系统中脉冲波形传输与拆分推理的通信效率问题。",
+          "method_zh": "提出神经形态ISCC架构，将SNN激活映射到脉冲无线电超宽带波形，采用感知感知的极性编码保留脉冲值、支撑集和发射能量，支持拆分推理。",
+          "relevance_zh": "涉及拆分推理与通信-计算联合设计，属于边缘协同推理与通信高效技术交叉方向，但非卫星场景。",
+          "summary_zh": "问题：神经形态ISCC系统中脉冲波形传输与拆分推理的通信效率问题。\n方法：提出神经形态ISCC架构，将SNN激活映射到脉冲无线电超宽带波形，采用感知感知的极性编码保留脉冲值、支撑集和发射能量，支持拆分推理。\n相关性：涉及拆分推理与通信-计算联合设计，属于边缘协同推理与通信高效技术交叉方向，但非卫星场景。"
         },
         {
-          "id": "2612.01643v1",
-          "title": "A Digital-Twin Framework for Resilient LEO Beam Pointing Under Control-Link Degradation",
-          "abstract": "Low Earth Orbit (LEO) satellites rely on electronically steered phased arrays that must continuously point towards a ground station, which requires the Angle of Departure (AoD) to be recomputed at every step and delivered periodically over a dedicated control channel. When the control link degrades through jittery or lost updates, the AoD estimate becomes stale, pointing accuracy deteriorates, and the link loses gain. Accordingly, we formulate LEO beam pointing under a degrading control link as a state-estimation resilience problem and propose a digital twin (DT) framework that decouples state",
+          "id": "2612.03053v1",
+          "title": "Energy-Penalized Fair Sensing and Distributed Computing in UAV-Assisted Space-Air-Ground ISCC Networks",
+          "abstract": "Autonomous wireless missions in infrastructure-limited areas require an aerial platform not only to communicate with ground terminals and sense their physical surroundings, but also to convert the acquired observations into processed information before the mission ends. This paper investigates an integrated sensing, communication, and computing (ISCC) service chain in a space-air-ground network assisted by an unmanned aerial vehicle (UAV). The rotary-wing UAV uses dual-functional beams for simultaneous target probing and downlink control, executes part of the resulting workload onboard, and of",
           "authors": [
-            "Mohammad Sajid Shahriar",
-            "Sambrama Hegde",
-            "Shih-Chun Lin"
+            "Haoran Hong",
+            "Kunlun Wang",
+            "Qingqing Wu",
+            "Yao Ge"
           ],
-          "published": "2026-12-01",
+          "published": "2026-12-02",
           "categories": [
             "cs.NI"
           ],
           "comment": "",
           "venue": "",
-          "link": "https://arxiv.org/abs/2612.01643v1",
-          "pdf": "https://arxiv.org/pdf/2612.01643v1",
+          "link": "https://arxiv.org/abs/2612.03053v1",
+          "pdf": "https://arxiv.org/pdf/2612.03053v1",
           "priority": "中",
-          "problem_zh": "LEO卫星控制链路退化时波束指向精度下降，影响星地链路稳定。",
-          "method_zh": "提出数字孪生框架预测并补偿控制链路退化下的波束指向误差，提升LEO波束指向鲁棒性。",
-          "relevance_zh": "命中LEO卫星+数字孪生，属卫星边缘网络相关，但偏物理层波束控制，计算/AI成分较弱。",
-          "summary_zh": "问题：LEO卫星控制链路退化时波束指向精度下降，影响星地链路稳定。\n方法：提出数字孪生框架预测并补偿控制链路退化下的波束指向误差，提升LEO波束指向鲁棒性。\n相关性：命中LEO卫星+数字孪生，属卫星边缘网络相关，但偏物理层波束控制，计算/AI成分较弱。"
+          "problem_zh": "基础设施受限区域UAV辅助空天地ISCC网络中公平感知与分布式计算的能量效率问题。",
+          "method_zh": "研究UAV辅助空天地一体化ISCC网络中的能量惩罚公平感知与分布式计算，联合优化感知、通信与计算资源分配。",
+          "relevance_zh": "命中空天地一体化+边缘计算+通信计算联合优化，与卫星边缘网络方向相关，但偏UAV与物理层感知。",
+          "summary_zh": "问题：基础设施受限区域UAV辅助空天地ISCC网络中公平感知与分布式计算的能量效率问题。\n方法：研究UAV辅助空天地一体化ISCC网络中的能量惩罚公平感知与分布式计算，联合优化感知、通信与计算资源分配。\n相关性：命中空天地一体化+边缘计算+通信计算联合优化，与卫星边缘网络方向相关，但偏UAV与物理层感知。"
         },
         {
-          "id": "2612.00748v1",
-          "title": "Heterogeneous GNN-Enabled QoS-Aware Transmit Design for Cognitive Satellite-Terrestrial Networks",
-          "abstract": "This paper investigates beamforming design for the quality of service (QoS)-constrained sum rate maximization problem in cognitive satellite-terrestrial networks (CSTNs). To achieve a better tradeoff between system performance and computational latency, we propose a graph neural network (GNN)-based framework, termed CRNet, to tackle this problem. We construct a heterogeneous graph to characterize the heterogeneity of primary users (PUs) and secondary users (SUs), as well as their intra- and inter-system interference. CRNet leverages node- and edge-aware TransformerConv to learn graph-aware use",
+          "id": "2611.28486v1",
+          "title": "Covertness Recovery in Multi-RAT UAV Swarms Under Post-Detection Threat Escalation via Lifelong Reinforcement Learning",
+          "abstract": "Unmanned aerial vehicle (UAV) swarms increasingly span multiple spectrum bands and radio access technologies (RATs), e.g., Wi-Fi, LoRa, Zigbee, and cellular. With active adversaries capable of protocol-aware jamming, spoofing, traffic analysis, and control-plane exploitation, survivable and timely covert communication is challenging. Moreover, after detection, adversaries may escalate with selective, adaptive attacks that increase latency and hinder recovery. This paper is the first to study covertness recovery under post-detection threat escalation. We design a learning-based mechanism that r",
           "authors": [
-            "Ruiyang Xiang",
-            "Yang Lu",
-            "Wei Chen",
-            "Zhiguo Ding"
+            "Yinxuan Wu",
+            "Xiaohao Xia",
+            "Beatriz Lorenzo",
+            "Dennis Goeckel",
+            "Fikadu Dagefu"
           ],
-          "published": "2026-12-01",
-          "categories": [
-            "eess.SP"
-          ],
-          "comment": "",
-          "venue": "",
-          "link": "https://arxiv.org/abs/2612.00748v1",
-          "pdf": "https://arxiv.org/pdf/2612.00748v1",
-          "priority": "中",
-          "problem_zh": "认知星地网络中QoS约束下和速率最大化波束成形计算延迟高。",
-          "method_zh": "提出异构GNN赋能的QoS感知传输设计，以图神经网络加速波束成形求解，兼顾性能与计算时延。",
-          "relevance_zh": "命中卫星-地面网络+AI优化，但偏物理层波束设计，与边缘计算/推理关联有限。",
-          "summary_zh": "问题：认知星地网络中QoS约束下和速率最大化波束成形计算延迟高。\n方法：提出异构GNN赋能的QoS感知传输设计，以图神经网络加速波束成形求解，兼顾性能与计算时延。\n相关性：命中卫星-地面网络+AI优化，但偏物理层波束设计，与边缘计算/推理关联有限。"
-        },
-        {
-          "id": "2612.00709v1",
-          "title": "An In-Depth Look at Satellite Beam Reconfigurations: Insights from Starlink Direct-to-Cell Measurements",
-          "abstract": "Satellite Direct-to-Cell (DTC) networks, or non-terrestrial networks (NTNs), extend cellular services to commodity smartphones in areas with no terrestrial cellular coverage. Due to rapidly moving satellites, DTC networks need to perform cell coverage reconfigurations such as switching beams or satellites to maintain coverage of user equipment (UE). Handovers between beams/satellites representing different cells must be handled through the 3GPP-specified mobility management and handover (HO) procedures that are based on UE-initiated, periodic measurement reports of serving and neighboring cell",
-          "authors": [
-            "Jack Baude",
-            "Faaiq Bilal",
-            "Rostand A. K. Fezeu",
-            "Eman Ramadan",
-            "Zhi-Li Zhang"
-          ],
-          "published": "2026-12-01",
+          "published": "2026-11-21",
           "categories": [
             "cs.NI"
           ],
           "comment": "",
           "venue": "",
-          "link": "https://arxiv.org/abs/2612.00709v1",
-          "pdf": "https://arxiv.org/pdf/2612.00709v1",
-          "priority": "中",
-          "problem_zh": "Starlink直连手机NTN中卫星快速移动需频繁波束/小区重配置。",
-          "method_zh": "基于实测数据分析DTC网络波束重配置行为与开销，揭示NTN小区覆盖重配置的规律与挑战。",
-          "relevance_zh": "命中NTN/LEO卫星网络，属最高优先级方向，但为测量分析类，无边缘计算/推理方法。",
-          "summary_zh": "问题：Starlink直连手机NTN中卫星快速移动需频繁波束/小区重配置。\n方法：基于实测数据分析DTC网络波束重配置行为与开销，揭示NTN小区覆盖重配置的规律与挑战。\n相关性：命中NTN/LEO卫星网络，属最高优先级方向，但为测量分析类，无边缘计算/推理方法。"
-        },
-        {
-          "id": "2611.39496v1",
-          "title": "Energy as the Fourth NTN Service: Powering Night-Side HAPS from Orbit",
-          "abstract": "High-altitude platform stations (HAPS) promise persistent communication, navigation, and sensing (CNS) from the stratosphere. Their endurance is limited by the battery they carry through a 10-14 h night. It caps payloads at a few kilograms and confines operation to low latitudes and mild seasons. We argue that the night need not be powered entirely onboard. Low Earth orbit (LEO) satellites are sunlit for about two thirds of each orbit and routinely discard surplus solar energy. We propose an architecture in which LEO satellites act as orbital power banks and beam this surplus to night-side HAP",
-          "authors": [
-            "Mukhtiar Ahmad",
-            "Mohamed-Slim Alouini"
-          ],
-          "published": "2026-11-29",
-          "categories": [
-            "cs.NI"
-          ],
-          "comment": "",
-          "venue": "",
-          "link": "https://arxiv.org/abs/2611.39496v1",
-          "pdf": "https://arxiv.org/pdf/2611.39496v1",
-          "priority": "中",
-          "problem_zh": "HAPS夜间续航受电池限制，载荷与作业纬度季节受限。",
-          "method_zh": "提出将能量作为NTN第四类服务，由轨道卫星为夜侧HAPS供能，延长平流层平台持续作业能力。",
-          "relevance_zh": "命中NTN/空天地一体化，但聚焦能量供给而非边缘计算或AI协同。",
-          "summary_zh": "问题：HAPS夜间续航受电池限制，载荷与作业纬度季节受限。\n方法：提出将能量作为NTN第四类服务，由轨道卫星为夜侧HAPS供能，延长平流层平台持续作业能力。\n相关性：命中NTN/空天地一体化，但聚焦能量供给而非边缘计算或AI协同。"
+          "link": "https://arxiv.org/abs/2611.28486v1",
+          "pdf": "https://arxiv.org/pdf/2611.28486v1",
+          "priority": "低",
+          "problem_zh": "多RAT UAV集群在检测后威胁升级下的隐蔽性恢复与生存问题。",
+          "method_zh": "提出基于终身强化学习的多RAT UAV集群隐蔽性恢复方法，应对协议感知干扰、欺骗和流量分析等主动攻击。",
+          "relevance_zh": "涉及多智能体强化学习与UAV网络，与边缘网络调度有弱关联，但核心是通信隐蔽性而非计算/AI部署。",
+          "summary_zh": "问题：多RAT UAV集群在检测后威胁升级下的隐蔽性恢复与生存问题。\n方法：提出基于终身强化学习的多RAT UAV集群隐蔽性恢复方法，应对协议感知干扰、欺骗和流量分析等主动攻击。\n相关性：涉及多智能体强化学习与UAV网络，与边缘网络调度有弱关联，但核心是通信隐蔽性而非计算/AI部署。"
         }
       ],
       "wordcloud": "wordcloud_edge_intelligence.png"
     }
   },
-  "total_count": 27
+  "total_count": 17
 }
